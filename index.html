@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Learn English Fluently | Hello</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- GSAP for Ultra-Smooth Apple-like Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <style>
+        /* Base & Resets */
+        body, html {
+            background-color: #000000;
+            margin: 0;
+            padding: 0;
+            overflow: hidden; /* Prevent scrolling on startup screen */
+            font-family: 'Inter', sans-serif;
+            color: #ffffff;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* 🌌 Futuristic Grain Overlay */
+        .bg-grain {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.035;
+            pointer-events: none;
+            mix-blend-mode: overlay;
+        }
+
+        /* 🔵 Cinematic Lighting & Ambient Glows */
+        .ambient-glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+        .glow-top-left {
+            top: -20%;
+            left: -10%;
+            width: 60vw;
+            height: 60vw;
+            background: radial-gradient(circle, rgba(10, 132, 255, 0.25) 0%, rgba(0,0,0,0) 70%);
+            animation: pulseGlow 8s ease-in-out infinite alternate;
+        }
+        .glow-top-right {
+            top: -10%;
+            right: -20%;
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.15) 0%, rgba(0,0,0,0) 70%);
+            animation: pulseGlow 10s ease-in-out infinite alternate-reverse;
+        }
+
+        /* ✨ Slow Moving Light Rays */
+        .light-ray {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 150vw;
+            height: 80px;
+            background: radial-gradient(ellipse at center, rgba(10, 132, 255, 0.08) 0%, transparent 60%);
+            filter: blur(40px);
+            transform: translate(-50%, -50%) rotate(-30deg);
+            z-index: 0;
+            pointer-events: none;
+            animation: floatRays 15s ease-in-out infinite alternate;
+        }
+
+        /* Floating Particles Container */
+        #particles-container {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .particle {
+            position: absolute;
+            background: #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 0 10px 2px rgba(10, 132, 255, 0.4);
+            opacity: 0;
+        }
+
+        /* Typography & Glass Effects */
+        .text-glow {
+            text-shadow: 0 0 30px rgba(10, 132, 255, 0.4), 0 0 80px rgba(10, 132, 255, 0.1);
+        }
+        
+        /* Subtle text reflection/shine sweep */
+        .text-shine {
+            background: linear-gradient(to right, #ffffff 20%, #85c2ff 50%, #ffffff 80%);
+            background-size: 200% auto;
+            color: #000;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 6s linear infinite;
+        }
+
+        /* Breathing Animation for Main Text */
+        .animate-breathe {
+            animation: breathe 5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        /* Premium Glass Button */
+        .glass-btn {
+            background: rgba(10, 10, 10, 0.2);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(10, 132, 255, 0.25);
+            box-shadow: 0 0 20px rgba(10, 132, 255, 0.1), inset 0 0 15px rgba(10, 132, 255, 0.05);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .glass-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.1), transparent);
+            transform: skewX(-20deg);
+            transition: all 0.7s ease;
+        }
+        .glass-btn:hover {
+            border-color: rgba(10, 132, 255, 0.8);
+            box-shadow: 0 0 40px rgba(10, 132, 255, 0.4), inset 0 0 20px rgba(10, 132, 255, 0.2);
+            transform: translateY(-2px) scale(1.02);
+            background: rgba(10, 132, 255, 0.05);
+        }
+        .glass-btn:hover::before {
+            left: 200%;
+        }
+        .glass-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Button Ripple */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple-effect 0.6s linear;
+            background: rgba(10, 132, 255, 0.4);
+            pointer-events: none;
+        }
+
+        /* Keyframes */
+        @keyframes pulseGlow {
+            0% { transform: scale(1) translate(0, 0); opacity: 0.5; }
+            100% { transform: scale(1.1) translate(20px, 20px); opacity: 0.8; }
+        }
+        @keyframes floatRays {
+            0% { transform: translate(-50%, -50%) rotate(-30deg) translateY(-20px); opacity: 0.6;}
+            100% { transform: translate(-50%, -50%) rotate(-25deg) translateY(20px); opacity: 0.9;}
+        }
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+        @keyframes ripple-effect {
+            to { transform: scale(4); opacity: 0; }
+        }
+        
+        /* Layout Utilities */
+        .glass-layer {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            backdrop-filter: blur(80px); /* Apple's signature deep blur */
+            -webkit-backdrop-filter: blur(80px);
+            mask-image: linear-gradient(to bottom, black 20%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black 20%, transparent 100%);
+            opacity: 0.1;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-between h-screen w-screen selection:bg-blue-500/30">
+
+    <!-- Environmental Effects -->
+    <div class="bg-grain"></div>
+    <div class="ambient-glow glow-top-left"></div>
+    <div class="ambient-glow glow-top-right"></div>
+    <div class="light-ray"></div>
+    <div class="glass-layer"></div>
+    <div id="particles-container"></div>
+
+    <!-- UI Container -->
+    <main class="relative z-10 flex flex-col items-center justify-between h-full w-full py-16 px-6 md:py-20">
+        
+        <!-- 🕒 TOP SECTION — TIME & DATE -->
+        <div id="clock-container" class="flex flex-col items-center space-y-1 opacity-0 pointer-events-none">
+            <h1 id="time" class="text-6xl md:text-7xl font-extralight tracking-tight text-white/90 text-glow">
+                00:00
+            </h1>
+            <p id="date" class="text-sm md:text-base font-medium tracking-wide text-blue-200/60 uppercase">
+                Loading...
+            </p>
+        </div>
+
+        <!-- 👋 CENTER HELLO ANIMATION -->
+        <div id="hello-wrapper" class="flex flex-col items-center justify-center flex-1 opacity-0 w-full animate-breathe">
+            <h2 id="hello-text" class="text-7xl md:text-[9rem] font-bold tracking-tighter text-shine text-glow select-none leading-none pb-4 text-center">
+                Hello
+            </h2>
+        </div>
+
+        <!-- 🔘 GET STARTED BUTTON -->
+        <div id="btn-container" class="opacity-0 pb-8 md:pb-12">
+            <button id="start-btn" class="glass-btn flex items-center gap-4 px-8 py-4 rounded-full text-white font-medium tracking-wide text-lg group cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500/50">
+                <span>Get Started to Learn</span>
+                <i data-lucide="arrow-right" class="w-5 h-5 text-blue-400 group-hover:translate-x-1 transition-transform duration-300"></i>
+            </button>
+        </div>
+
+    </main>
+
+    <script>
+        // 1. Initialize Icons
+        lucide.createIcons();
+
+        // 2. Live Time & Date Engine
+        function updateClock() {
+            const now = new Date();
+            
+            // Time (HH:MM)
+            const timeOptions = { hour: '2-digit', minute: '2-digit', hour12: false };
+            let timeString = now.toLocaleTimeString('en-US', timeOptions);
+            
+            // Subtle blinking colon effect
+            if(now.getSeconds() % 2 === 0) {
+                timeString = timeString.replace(':', '<span class="opacity-50">:</span>');
+            } else {
+                timeString = timeString.replace(':', '<span class="opacity-100">:</span>');
+            }
+            document.getElementById('time').innerHTML = timeString;
+
+            // Date
+            const dateOptions = { weekday: 'long', month: 'long', day: 'numeric' };
+            document.getElementById('date').textContent = now.toLocaleDateString('en-US', dateOptions);
+            
+            requestAnimationFrame(updateClock);
+        }
+        requestAnimationFrame(updateClock);
+
+        // 3. Apple-Style Language Cycler
+        const languages =[
+            { text: "Hello", dir: "ltr" },
+            { text: "Bonjour", dir: "ltr" },
+            { text: "Hallo", dir: "ltr" },
+            { text: "Привет", dir: "ltr" },
+            { text: "مرحبا", dir: "rtl" }
+        ];
+        
+        let langIndex = 0;
+        const helloText = document.getElementById('hello-text');
+
+        function cycleLanguage() {
+            const nextLang = languages[(langIndex + 1) % languages.length];
+
+            // Animate Out
+            gsap.to(helloText, {
+                y: -30,
+                opacity: 0,
+                filter: "blur(16px)",
+                duration: 0.8,
+                ease: "power2.inOut",
+                onComplete: () => {
+                    // Swap Text & Direction
+                    helloText.textContent = nextLang.text;
+                    helloText.setAttribute("dir", nextLang.dir);
+                    
+                    // Animate In
+                    gsap.fromTo(helloText, 
+                        { y: 30, opacity: 0, filter: "blur(16px)" }, 
+                        { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.9, ease: "power2.out" }
+                    );
+                    
+                    langIndex = (langIndex + 1) % languages.length;
+                }
+            });
+        }
+        // Start cycle after initial load animations finish
+        setTimeout(() => {
+            setInterval(cycleLanguage, 2800);
+        }, 3000);
+
+        // 4. Subtle Ambient Particles
+        const particleContainer = document.getElementById('particles-container');
+        for(let i=0; i<15; i++) {
+            let p = document.createElement('div');
+            p.className = 'particle';
+            
+            // Random properties
+            let size = Math.random() * 3 + 1;
+            p.style.width = size + 'px';
+            p.style.height = size + 'px';
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.top = Math.random() * 100 + 'vh';
+            
+            particleContainer.appendChild(p);
+
+            // Animate using GSAP
+            gsap.to(p, {
+                y: `-=${Math.random() * 150 + 50}`,
+                x: `+=${(Math.random() - 0.5) * 50}`,
+                opacity: Math.random() * 0.4 + 0.1,
+                duration: Math.random() * 10 + 10,
+                repeat: -1,
+                yoyo: true,
+                ease: "sine.inOut",
+                delay: Math.random() * -10
+            });
+        }
+
+        // 5. Initial Page Load Stagger Animation
+        window.addEventListener("load", () => {
+            const tl = gsap.timeline();
+            
+            tl.to("#clock-container", { opacity: 1, y: 0, duration: 1.5, ease: "power3.out" })
+              .to("#hello-wrapper", { opacity: 1, scale: 1, filter: "blur(0px)", duration: 2, ease: "expo.out" }, "-=1")
+              .to("#btn-container", { opacity: 1, y: -10, duration: 1.5, ease: "power3.out" }, "-=1.2");
+        });
+
+        // 6. Button Interactions (Ripple & Zoom Out Transition)
+        const btn = document.getElementById('start-btn');
+        btn.addEventListener('click', function(e) {
+            // Ripple effect
+            let rect = e.target.getBoundingClientRect();
+            let x = e.clientX - rect.left;
+            let y = e.clientY - rect.top;
+            
+            let ripple = document.createElement('span');
+            ripple.className = 'ripple';
+            ripple.style.left = x + 'px';
+            ripple.style.top = y + 'px';
+            ripple.style.width = ripple.style.height = Math.max(rect.width, rect.height) + 'px';
+            ripple.style.transform = "translate(-50%, -50%) scale(0)";
+            
+            this.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 600);
+
+            // Page Transition to Homepage (Zoom effect)
+            gsap.to("main", {
+                scale: 1.15,
+                opacity: 0,
+                filter: "blur(20px)",
+                duration: 1.2,
+                ease: "power3.inOut"
+            });
+            gsap.to(".ambient-glow, .light-ray", {
+                opacity: 0,
+                duration: 1
+            });
+            
+            // Simulate routing to home
+            setTimeout(() => {
+                console.log("Routing to Learn English Fluently homepage...");
+                // window.location.href = '/home'; 
+            }, 1200);
+        });
+    </script>
+</body>
+      </html>
